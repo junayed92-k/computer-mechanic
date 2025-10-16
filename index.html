@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix Pro - Computer Repair Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+        
+        .animate-pulse-custom {
+            animation: pulse 2s infinite;
+        }
+        
+        .hidden-initially {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #4f46e5;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .tech-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-icon:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-indigo-600">🔧 TechFix Pro</div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#services" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Services</a>
+                        <a href="#portfolio" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Portfolio</a>
+                        <a href="#about" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#testimonials" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Reviews</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-indigo-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Home</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Services</a>
+                <a href="#portfolio" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Portfolio</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">About</a>
+                <a href="#testimonials" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Reviews</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg pt-20 pb-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 text-white mb-8 lg:mb-0">
+                    <h1 class="text-4xl lg:text-6xl font-bold mb-6 animate-fadeInUp">
+                        Professional Computer Repair Services
+                    </h1>
+                    <p class="text-xl mb-8 animate-fadeInUp" style="animation-delay: 0.2s;">
+                        Fast, reliable, and affordable computer repairs. Get your devices running like new with our expert technicians.
+                    </p>
+                    <div class="animate-fadeInUp" style="animation-delay: 0.4s;">
+                        <a href="#contact" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 inline-block animate-pulse-custom">
+                            Get Free Quote
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative animate-slideInLeft">
+                        <div class="w-80 h-80 bg-white rounded-full flex items-center justify-center shadow-2xl">
+                            <svg class="w-48 h-48 text-indigo-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center tech-icon">
+                            ⚡
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-green-400 rounded-full flex items-center justify-center tech-icon">
+                            🔧
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 hidden-initially">Our Services</h2>
+                <p class="text-xl text-gray-600 hidden-initially">Comprehensive computer repair and maintenance solutions</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow-lg hidden-initially">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="text-xl font-semibold mb-4">Hardware Repairs</h3>
+                    <p class="text-gray-600 mb-4">Complete hardware diagnostics and repairs including motherboard, RAM, hard drives, and component replacements.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Motherboard repair</li>
+                        <li>• RAM upgrades</li>
+                        <li>• Hard drive replacement</li>
+                        <li>• Power supply fixes</li>
+                    </ul>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow-lg hidden-initially">
+                    <div class="text-4xl mb-4">🖥️</div>
+                    <h3 class="text-xl font-semibold mb-4">Software Installation</h3>
+                    <p class="text-gray-600 mb-4">Operating system installation, software setup, driver updates, and system optimization services.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• OS installation</li>
+                        <li>• Software setup</li>
+                        <li>• Driver updates</li>
+                        <li>• System optimization</li>
+                    </ul>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow-lg hidden-initially">
+                    <div class="text-4xl mb-4">🌐</div>
+                    <h3 class="text-xl font-semibold mb-4">Network Setup</h3>
+                    <p class="text-gray-600 mb-4">Home and office network configuration, Wi-Fi setup, security implementation, and troubleshooting.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Wi-Fi configuration</li>
+                        <li>• Network security</li>
+                        <li>• Router setup</li>
+                        <li>• Connectivity issues</li>
+                    </ul>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow-lg hidden-initially">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-semibold mb-4">Virus Removal</h3>
+                    <p class="text-gray-600 mb-4">Complete malware removal, system cleaning, antivirus installation, and security hardening.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Malware removal</li>
+                        <li>• System cleaning</li>
+                        <li>• Antivirus setup</li>
+                        <li>• Security audit</li>
+                    </ul>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow-lg hidden-initially">
+                    <div class="text-4xl mb-4">💾</div>
+                    <h3 class="text-xl font-semibold mb-4">Data Recovery</h3>
+                    <p class="text-gray-600 mb-4">Professional data recovery services for damaged drives, deleted files, and corrupted systems.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• File recovery</li>
+                        <li>• Drive repair</li>
+                        <li>• Data backup</li>
+                        <li>• System restore</li>
+                    </ul>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow-lg hidden-initially">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-semibold mb-4">Performance Tuning</h3>
+                    <p class="text-gray-600 mb-4">System optimization, speed improvements, startup management, and performance enhancement.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Speed optimization</li>
+                        <li>• Startup cleanup</li>
+                        <li>• Registry repair</li>
+                        <li>• Memory optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 hidden-initially">Case Studies</h2>
+                <p class="text-xl text-gray-600 hidden-initially">Real problems solved with professional expertise</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover hidden-initially">
+                    <div class="h-48 bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Gaming PC Performance Boost</h3>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-red-600 mb-2">Problem:</h4>
+                            <p class="text-gray-600">Customer's gaming PC was experiencing severe lag, frequent crashes, and overheating during gameplay.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-blue-600 mb-2">Solution:</h4>
+                            <p class="text-gray-600">Cleaned thermal paste, upgraded cooling system, optimized game settings, and updated all drivers.</p>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-green-600 mb-2">Results:</h4>
+                            <p class="text-gray-600">60% performance improvement, stable temperatures, and zero crashes reported after 3 months.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>Completion Time: 2 hours</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full">Success</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover hidden-initially">
+                    <div class="h-48 bg-gradient-to-r from-green-500 to-teal-600 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                        </svg>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Office Network Security</h3>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-red-600 mb-2">Problem:</h4>
+                            <p class="text-gray-600">Small business network compromised by malware, affecting 15 workstations and causing data security concerns.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-blue-600 mb-2">Solution:</h4>
+                            <p class="text-gray-600">Complete network isolation, malware removal, firewall configuration, and employee security training.</p>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-green-600 mb-2">Results:</h4>
+                            <p class="text-gray-600">100% malware elimination, enhanced security protocols, and zero security incidents in 6 months.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>Completion Time: 1 day</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full">Success</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover hidden-initially">
+                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 011 1v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1zM3 7a1 1 0 011-1h12a1 1 0 011 1v1a1 1 0 01-1 1H4a1 1 0 01-1-1V7zM3 12a1 1 0 011-1h12a1 1 0 011 1v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Critical Data Recovery</h3>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-red-600 mb-2">Problem:</h4>
+                            <p class="text-gray-600">Failed hard drive containing 5 years of family photos and important documents with no backup.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-blue-600 mb-2">Solution:</h4>
+                            <p class="text-gray-600">Professional data recovery tools, sector-by-sector analysis, and specialized recovery techniques.</p>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-green-600 mb-2">Results:</h4>
+                            <p class="text-gray-600">95% data recovery success, all photos and documents restored, plus backup system implementation.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>Completion Time: 3 days</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full">Success</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover hidden-initially">
+                    <div class="h-48 bg-gradient-to-r from-orange-500 to-red-600 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Laptop Overheating Fix</h3>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-red-600 mb-2">Problem:</h4>
+                            <p class="text-gray-600">Laptop shutting down due to overheating, fan noise, and reduced performance during basic tasks.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-blue-600 mb-2">Solution:</h4>
+                            <p class="text-gray-600">Complete disassembly, thermal paste replacement, fan cleaning, and ventilation improvement.</p>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-green-600 mb-2">Results:</h4>
+                            <p class="text-gray-600">Temperature reduced by 40°C, silent operation, and restored full performance capabilities.</p>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>Completion Time: 4 hours</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full">Success</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="w-80 h-80 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mx-auto hidden-initially">
+                            <div class="w-64 h-64 bg-white rounded-full flex items-center justify-center">
+                                <svg class="w-32 h-32 text-indigo-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-yellow-400 rounded-full p-4 hidden-initially">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6 hidden-initially">About Me</h2>
+                    <p class="text-lg text-gray-600 mb-6 hidden-initially">
+                        With over 8 years of experience in computer repair and IT support, I specialize in diagnosing and fixing complex hardware and software issues. My passion for technology drives me to stay updated with the latest trends and solutions.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="hidden-initially">
+                            <h3 class="font-semibold text-gray-900 mb-2">Experience & Skills</h3>
+                            <ul class="text-gray-600 space-y-2">
+                                <li>• 8+ years in computer repair and maintenance</li>
+                                <li>• CompTIA A+ and Network+ certified</li>
+                                <li>• Specialized in Windows, macOS, and Linux systems</li>
+                                <li>• Expert in hardware diagnostics and replacement</li>
+                                <li>• Network security and setup specialist</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="hidden-initially">
+                            <h3 class="font-semibold text-gray-900 mb-2">Certifications</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">CompTIA A+</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Network+</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Microsoft Certified</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Apple Certified</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden-initially">
+                        <a href="#contact" class="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 transition duration-300 inline-block">
+                            Let's Work Together
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 hidden-initially">What Customers Say</h2>
+                <p class="text-xl text-gray-600 hidden-initially">Real feedback from satisfied clients</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover hidden-initially">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Excellent service! My laptop was overheating and running very slow. After the repair, it works like new. Very professional and reasonably priced."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center text-white font-bold">
+                            SM
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Sarah Mitchell</h4>
+                            <p class="text-sm text-gray-500">Graphic Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover hidden-initially">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Amazing data recovery service! I thought I lost all my family photos when my hard drive crashed. They recovered everything perfectly."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">
+                            MJ
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Michael Johnson</h4>
+                            <p class="text-sm text-gray-500">Teacher</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover hidden-initially">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Fast and reliable service. Set up our entire office network and provided excellent security solutions. Highly recommended!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                            EB
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Emily Brown</h4>
+                            <p class="text-sm text-gray-500">Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 hidden-initially">Get In Touch</h2>
+                <p class="text-xl text-gray-600 hidden-initially">Ready to fix your computer problems? Contact me today!</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="hidden-initially">
+                    <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                                📞
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="text-gray-600">(555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                                ✉️
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-gray-600">info@techfixpro.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                                📍
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Location</h4>
+                                <p class="text-gray-600">123 Tech Street, Digital City, DC 12345</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                                🕒
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Hours</h4>
+                                <p class="text-gray-600">Mon-Fri: 9AM-6PM<br>Sat: 10AM-4PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-6 bg-gray-50 rounded-lg">
+                        <h4 class="font-semibold mb-2">Emergency Service Available</h4>
+                        <p class="text-gray-600 text-sm">Need urgent computer repair? Call for same-day service availability.</p>
+                    </div>
+                </div>
+                
+                <div class="hidden-initially">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-gray-700 mb-2">Service Needed</label>
+                            <select id="service" name="service" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                <option value="">Select a service</option>
+                                <option value="hardware-repair">Hardware Repair</option>
+                                <option value="software-installation">Software Installation</option>
+                                <option value="network-setup">Network Setup</option>
+                                <option value="virus-removal">Virus Removal</option>
+                                <option value="data-recovery">Data Recovery</option>
+                                <option value="performance-tuning">Performance Tuning</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Describe Your Problem</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 font-semibold">
+                            Send Message
+                        </button>
+                    </form>
+                    
+                    <div id="form-success" class="hidden mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                        Thank you for your message! I'll get back to you within 24 hours.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">🔧 TechFix Pro</div>
+                    <p class="text-gray-400 mb-4">Professional computer repair services you can trust. Fast, reliable, and affordable solutions for all your tech problems.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">🐦</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">📷</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">💼</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition duration-300">Services</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-white transition duration-300">Portfolio</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">About</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Hardware Repairs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Software Installation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Network Setup</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Data Recovery</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Virus Removal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 TechFix Pro. All rights reserved. Professional computer repair services.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="js/script.js"></script>
+    
+
+    <script src="js/script2.js"></script>
+
+
+
+</body>
+</html>
